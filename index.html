@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz Navidad</title>
+
+<style>
+:root{
+  --bg1:#071026;
+  --bg2:#0b1b3d;
+  --tree:#0f7a46;
+  --tree-dark:#0b5a35;
+  --wood:#7a4b2a;
+  --gift:#c62828;
+  --gift2:#ff5252;
+  --ribbon:#f7d24c;
+  --text:#f6f7fb;
+  --shadow: rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background: radial-gradient(1200px 800px at 50% 30%, var(--bg2), var(--bg1));
+  color:var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  overflow:hidden;
+}
+
+.scene{
+  width:100%;
+  max-width:760px;
+  min-height:92vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:14px;
+  padding-top:34px;
+}
+
+/* Texto palpitante */
+.tap{
+  font-weight:900;
+  letter-spacing:.6px;
+  text-transform: uppercase;
+  font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+  opacity:.92;
+  user-select:none;
+  text-shadow: 0 14px 24px rgba(0,0,0,.45);
+  animation:pulse 1.2s ease-in-out infinite;
+  text-align:center;
+}
+.tap.hide{display:none}
+@keyframes pulse{
+  0%,100%{opacity:.72;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.07)}
+}
+
+/* Árbol */
+.tree-wrap{
+  position:relative;
+  width:360px;
+  height:440px;
+  display:grid;
+  place-items:center;
+}
+
+.star{
+  position:absolute;
+  top:8px;
+  left:50%;
+  transform:translateX(-50%);
+  width:54px;
+  height:54px;
+  background: conic-gradient(from 0deg, #ffd54f, #ffb300, #ffd54f);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 56%, 79% 90%, 50% 70%, 21% 90%, 32% 56%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 10px 12px rgba(0,0,0,.35));
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+@keyframes twinkle{
+  0%,100%{transform:translateX(-50%) translateY(0) rotate(0deg) scale(1)}
+  50%{transform:translateX(-50%) translateY(-2px) rotate(6deg) scale(1.05)}
+}
+
+.tree{
+  position:absolute;
+  top:62px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0;height:0;
+  border-left: 158px solid transparent;
+  border-right:158px solid transparent;
+  border-bottom: 222px solid var(--tree);
+  filter: drop-shadow(0 18px 16px rgba(0,0,0,.35));
+}
+.tree::before,
+.tree::after{
+  content:"";
+  position:absolute;
+  left:-148px;
+  top:62px;
+  width:0;height:0;
+  border-left: 148px solid transparent;
+  border-right:148px solid transparent;
+  border-bottom: 210px solid var(--tree-dark);
+  opacity:.95;
+}
+.tree::after{
+  left:-126px;
+  top:125px;
+  border-left: 126px solid transparent;
+  border-right:126px solid transparent;
+  border-bottom: 188px solid var(--tree);
+  opacity:1;
+}
+
+.trunk{
+  position:absolute;
+  bottom:38px;
+  left:50%;
+  transform:translateX(-50%);
+  width:68px;
+  height:92px;
+  background: linear-gradient(180deg, #8b5a34, var(--wood));
+  border-radius: 12px;
+  box-shadow: 0 14px 18px rgba(0,0,0,.25);
+}
+
+/* Esferitas */
+.ornaments{
+  position:absolute;
+  top:118px;
+  width:280px;
+  height:260px;
+  pointer-events:none;
+}
+.orn{
+  position:absolute;
+  width:14px;height:14px;
+  border-radius:50%;
+  box-shadow: 0 10px 14px rgba(0,0,0,.22);
+  animation: glow 3.4s ease-in-out infinite;
+}
+@keyframes glow{
+  0%,100%{filter: brightness(1)}
+  50%{filter: brightness(1.35)}
+}
+.o1{left:74px; top:42px; background:#ff5252}
+.o2{left:182px; top:66px; background:#40c4ff; animation-delay:.4s}
+.o3{left:120px; top:112px; background:#ffd54f; animation-delay:.8s}
+.o4{left:58px; top:148px; background:#b388ff; animation-delay:1.2s}
+.o5{left:202px; top:156px; background:#69f0ae; animation-delay:1.6s}
+.o6{left:140px; top:190px; background:#ffab40; animation-delay:2s}
+
+/* Luces parpadeando */
+.lights{
+  position:absolute;
+  top:118px;
+  width:280px;
+  height:260px;
+  pointer-events:none;
+}
+.bulb{
+  position:absolute;
+  width:10px;height:10px;
+  border-radius:50%;
+  box-shadow: 0 10px 12px rgba(0,0,0,.22);
+  animation: blink 1.9s ease-in-out infinite;
+  filter: brightness(1.2);
+}
+@keyframes blink{
+  0%,100%{opacity:.55; transform: scale(.95)}
+  50%{opacity:1; transform: scale(1.18)}
+}
+.b1{left:92px; top:26px; background:#ffd54f}
+.b2{left:160px; top:46px; background:#40c4ff; animation-delay:.25s}
+.b3{left:112px; top:86px; background:#69f0ae; animation-delay:.5s}
+.b4{left:198px; top:108px; background:#ff5252; animation-delay:.75s}
+.b5{left:72px; top:132px; background:#b388ff; animation-delay:1s}
+.b6{left:164px; top:150px; background:#ffab40; animation-delay:1.25s}
+.b7{left:108px; top:184px; background:#ffd54f; animation-delay:1.5s}
+.b8{left:182px; top:200px; background:#40c4ff; animation-delay:1.75s}
+
+/* Regalo */
+.gift-area{
+  position:relative;
+  width:240px;
+  height:210px;
+  display:grid;
+  place-items:end center;
+}
+
+.gift{
+  width:200px;
+  height:170px;
+  position:relative;
+  cursor:pointer;
+  user-select:none;
+  outline:none;
+}
+
+.box{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:126px;
+  background: linear-gradient(135deg, var(--gift), var(--gift2));
+  border-radius: 16px;
+  box-shadow: 0 22px 26px var(--shadow);
+  overflow:hidden;
+}
+
+.ribbon-v{
+  position:absolute;
+  left:50%;
+  top:0;
+  width:22px;
+  height:100%;
+  transform:translateX(-50%);
+  background: linear-gradient(180deg, #ffe082, var(--ribbon));
+  opacity:.95;
+}
+.ribbon-h{
+  position:absolute;
+  left:0;
+  top:46px;
+  width:100%;
+  height:22px;
+  background: linear-gradient(90deg, #ffe082, var(--ribbon));
+  opacity:.95;
+}
+
+.lid{
+  position:absolute;
+  top:14px;
+  left:0;
+  width:100%;
+  height:58px;
+  transform-origin: 50% 100%;
+  transform: translateY(var(--lidLift)) rotateX(var(--lidAngle)) rotateZ(var(--lidTwist)) translateZ(0);
+  transition: transform 680ms cubic-bezier(.2,.8,.2,1);
+  filter: drop-shadow(0 16px 12px rgba(0,0,0,.35));
+  z-index:3;
+}
+.lid-top{
+  width:100%;
+  height:58px;
+  background: linear-gradient(135deg, #b71c1c, #ff1744);
+  border-radius: 16px;
+  position:relative;
+  overflow:hidden;
+}
+.lid-top .ribbon-v{opacity:1}
+.lid-top .ribbon-h{top:18px; opacity:1}
+
+/* estados por clicks (0..3) */
+.gift[data-step="0"]{ --lidAngle: 0deg;  --lidLift: 0px;  --lidTwist: 0deg; }
+.gift[data-step="1"]{ --lidAngle: -22deg; --lidLift: -6px; --lidTwist: -2deg; }
+.gift[data-step="2"]{ --lidAngle: -52deg; --lidLift: -12px;--lidTwist: -5deg; }
+.gift[data-step="3"]{ --lidAngle: -88deg; --lidLift: -18px;--lidTwist: -10deg; }
+
+/* Confetti */
+.confetti{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  transition: opacity 420ms ease;
+}
+.confetti.show{opacity:1}
+.confetti span{
+  position:absolute;
+  width:8px;
+  height:14px;
+  border-radius:2px;
+  top:-20px;
+  animation: drop 1.7s linear infinite;
+  opacity:.92;
+}
+@keyframes drop{
+  from{transform: translateY(-20px) rotate(0deg)}
+  to{transform: translateY(660px) rotate(280deg)}
+}
+
+/* MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  display:grid;
+  place-items:center;
+  padding:22px;
+  background: rgba(0,0,0,.55);
+  opacity:0;
+  pointer-events:none;
+  transition: opacity 300ms ease;
+}
+.modal.show{
+  opacity:1;
+  pointer-events:auto;
+}
+.modal-card{
+  width:min(560px, 92vw);
+  background: rgba(255,255,255,.95);
+  color:#111;
+  border-radius: 18px;
+  padding: 20px 18px 18px;
+  box-shadow: 0 30px 70px rgba(0,0,0,.45);
+  transform: translateY(18px) scale(.98);
+  transition: transform 360ms ease;
+  text-align:center;
+  position:relative;
+}
+.modal.show .modal-card{
+  transform: translateY(0) scale(1);
+}
+.modal-title{
+  font-weight:900;
+  font-size: clamp(1.15rem, 3vw, 1.6rem);
+  margin: 6px 34px 10px;
+}
+.modal-text{
+  font-weight:700;
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  line-height:1.35;
+  white-space:pre-line;
+  margin:0;
+}
+.close{
+  position:absolute;
+  right:10px;
+  top:10px;
+  width:38px;
+  height:38px;
+  border-radius: 12px;
+  border:none;
+  background: rgba(0,0,0,.06);
+  cursor:pointer;
+  font-size:20px;
+  font-weight:900;
+}
+.close:active{transform: translateY(1px)}
+.typed{
+  display:inline-block;
+  border-right: 3px solid rgba(0,0,0,.35);
+  padding-right: 6px;
+  animation: caret .9s steps(2) infinite;
+}
+@keyframes caret{
+  50%{border-right-color: transparent}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important}
+}
+</style>
+</head>
+
+<body>
+
+<main class="scene">
+  <div class="tap" id="tapText">Toca la pantalla</div>
+
+  <section class="tree-wrap" aria-label="Árbol de navidad">
+    <div class="star" aria-hidden="true"></div>
+    <div class="tree" aria-hidden="true"></div>
+
+    <div class="ornaments" aria-hidden="true">
+      <div class="orn o1"></div><div class="orn o2"></div><div class="orn o3"></div>
+      <div class="orn o4"></div><div class="orn o5"></div><div class="orn o6"></div>
+    </div>
+
+    <div class="lights" aria-hidden="true">
+      <div class="bulb b1"></div><div class="bulb b2"></div><div class="bulb b3"></div><div class="bulb b4"></div>
+      <div class="bulb b5"></div><div class="bulb b6"></div><div class="bulb b7"></div><div class="bulb b8"></div>
+    </div>
+
+    <div class="trunk" aria-hidden="true"></div>
+  </section>
+
+  <section class="gift-area" aria-label="Regalo interactivo">
+    <div class="gift" id="gift" data-step="0" tabindex="0" role="button" aria-label="Regalo, toca para abrir">
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+      <div class="lid" aria-hidden="true">
+        <div class="lid-top">
+          <div class="ribbon-v"></div>
+          <div class="ribbon-h"></div>
+        </div>
+      </div>
+
+      <div class="box" aria-hidden="true">
+        <div class="ribbon-v"></div>
+        <div class="ribbon-h"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="closeBtn" aria-label="Cerrar">✕</button>
+    <div class="modal-title" id="modalTitle">🎄✨</div>
+    <p class="modal-text" id="modalText"></p>
+  </div>
+</div>
+
+<script>
+const gift = document.getElementById('gift');
+const tapText = document.getElementById('tapText');
+const confetti = document.getElementById('confetti');
+
+const modal = document.getElementById('modal');
+const closeBtn = document.getElementById('closeBtn');
+const modalText = document.getElementById('modalText');
+
+let clicks = 0;
+const maxClicks = 3;
+
+const finalMessage =
+`Feliz navidad Glendy, que te la pases super con tu familia y amigos.
+Se te quiere y aprecia mucho <3`;
+
+function buildConfetti() {
+  confetti.innerHTML = '';
+  const pieces = 26;
+  const colors = ['#ffd54f','#69f0ae','#40c4ff','#ff5252','#b388ff','#ffab40'];
+  for (let i = 0; i < pieces; i++) {
+    const s = document.createElement('span');
+    s.style.left = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 1.1) + 's';
+    s.style.animationDuration = (1.1 + Math.random() * 1.4) + 's';
+    s.style.background = colors[i % colors.length];
+    confetti.appendChild(s);
+  }
+}
+
+function typeText(el, text, speedMs = 24) {
+  el.innerHTML = '';
+  const span = document.createElement('span');
+  span.className = 'typed';
+  el.appendChild(span);
+
+  let i = 0;
+  const tick = () => {
+    span.textContent = text.slice(0, i);
+    i++;
+    if (i <= text.length) setTimeout(tick, speedMs);
+    else setTimeout(() => span.classList.remove('typed'), 1200);
+  };
+  tick();
+}
+
+function openModal() {
+  modal.classList.add('show');
+  modal.setAttribute('aria-hidden','false');
+  typeText(modalText, finalMessage, 22);
+  closeBtn.focus();
+}
+
+function closeModal() {
+  modal.classList.remove('show');
+  modal.setAttribute('aria-hidden','true');
+}
+
+function updateUI() {
+  gift.dataset.step = String(clicks);
+
+  if (clicks >= maxClicks) {
+    tapText.classList.add('hide');
+
+    gift.style.cursor = 'default';
+    gift.setAttribute('aria-disabled', 'true');
+
+    confetti.classList.add('show');
+    buildConfetti();
+
+    // abre modal con un mini delay para que se “sienta” el reveal
+    setTimeout(openModal, 450);
+  }
+}
+
+function handleOpen() {
+  if (clicks >= maxClicks) return;
+  clicks++;
+  updateUI();
+}
+
+gift.addEventListener('click', handleOpen);
+gift.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    handleOpen();
+  }
+});
+
+closeBtn.addEventListener('click', closeModal);
+
+// cerrar clickeando fuera de la tarjeta
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) closeModal();
+});
+
+// cerrar con ESC
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+});
+</script>
+
+</body>
+</html>
